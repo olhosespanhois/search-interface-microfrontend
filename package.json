@@ -39,13 +39,13 @@
 		"@angular/cli": "^21.2.34",
 		"@angular/compiler-cli": "^21.2.28",
 		"@angular/localize": "^21.2.28",
-		"@types/jasmine": "~6.0.0",
-		"jasmine-core": "~6.1.0",
+		"@types/jasmine": "~7.0.0",
+		"jasmine-core": "~7.1.0",
 		"karma": "^6.4.4",
 		"karma-chrome-launcher": "~3.2.0",
-		"karma-coverage": "^0.3.1",
-		"karma-jasmine": "^4.0.2",
-		"karma-jasmine-html-reporter": "^1.7.0",
+		"karma-coverage": "^2.2.1",
+		"karma-jasmine": "^5.1.0",
+		"karma-jasmine-html-reporter": "^2.3.0",
 		"ng-packagr": "^21.2.7",
 		"typescript": "~5.9.3"
 	},
@@ -54,12 +54,13 @@
 	},
 	"allowScripts": {
 		"@parcel/watcher@2.6.0": true,
-		"esbuild@0.28.1": true,
-		"msgpackr-extract@3.0.4": true,
 		"core-js@3.6.4": true,
 		"es5-ext@0.10.64": true,
 		"ws@6.2.6": true,
 		"ws@0.4.32": true,
+		"esbuild@0.28.2": true,
+		"msgpackr-extract@3.0.7": true,
+		"esbuild@0.28.1": true,
 		"lmdb@3.5.1": true
 	}
 }

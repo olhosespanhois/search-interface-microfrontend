@@ -35,18 +35,28 @@
 		"zone.js": "~0.16.1"
 	},
 	"devDependencies": {
-		"@angular-devkit/build-angular": "^22.0.0",
-		"@angular/cli": "^22.0.0",
+		"@angular-devkit/build-angular": "^21.2.19",
+		"@angular/cli": "^21.0.4",
 		"@angular/compiler-cli": "^22.0.0",
 		"@angular/localize": "^22.0.0",
 		"@types/jasmine": "~6.0.0",
 		"jasmine-core": "~6.1.0",
-		"karma": "~6.4.0",
+		"karma": "^6.4.4",
 		"karma-chrome-launcher": "~3.2.0",
-		"karma-coverage": "~2.2.1",
-		"karma-jasmine": "~5.1.0",
-		"karma-jasmine-html-reporter": "~2.2.0",
+		"karma-coverage": "^0.3.1",
+		"karma-jasmine": "^4.0.2",
+		"karma-jasmine-html-reporter": "^1.7.0",
 		"ng-packagr": "^22.0.0",
 		"typescript": "~6.0.3"
+	},
+	"allowScripts": {
+		"@parcel/watcher@2.6.0": true,
+		"esbuild@0.28.1": true,
+		"msgpackr-extract@3.0.4": true,
+		"core-js@3.6.4": true,
+		"es5-ext@0.10.64": true,
+		"ws@6.2.6": true,
+		"ws@0.4.32": true,
+		"lmdb@3.5.1": true
 	}
 }

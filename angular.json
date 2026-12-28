@@ -28,10 +28,7 @@
 					"builder": "@angular-devkit/build-angular:karma",
 					"options": {
 						"tsConfig": "projects/station/search/tsconfig.spec.json",
-						"polyfills": [
-							"zone.js",
-							"zone.js/testing"
-						]
+						"polyfills": ["zone.js", "zone.js/testing"]
 					}
 				}
 			}
@@ -53,9 +50,7 @@
 						"outputPath": "dist/station/home",
 						"index": "projects/station/home/src/index.html",
 						"main": "projects/station/home/src/main.ts",
-						"polyfills": [
-							"zone.js"
-						],
+						"polyfills": ["zone.js"],
 						"tsConfig": "projects/station/home/tsconfig.app.json",
 						"inlineStyleLanguage": "scss",
 						"assets": [
@@ -65,7 +60,7 @@
 						"styles": [
 							"projects/station/home/src/styles.scss",
 							"./node_modules/bootstrap/scss/bootstrap.scss",
-              				"projects/station/home/src/assets/fontawesome/scss/all.scss"
+							"projects/station/home/src/assets/fontawesome/scss/all.scss"
 						],
 						"scripts": [
 							"./node_modules/@popperjs/core/lib/popper.js"
@@ -100,12 +95,15 @@
 				},
 				"serve": {
 					"builder": "@angular-devkit/build-angular:dev-server",
+					"options": {
+						"buildTarget": "@station/home:build"
+					},
 					"configurations": {
 						"production": {
-							"browserTarget": "@station/home:build:production"
+							"buildTarget": "@station/home:build:production"
 						},
 						"development": {
-							"browserTarget": "@station/home:build:development"
+							"buildTarget": "@station/home:build:development"
 						}
 					},
 					"defaultConfiguration": "development"
@@ -113,223 +111,210 @@
 				"extract-i18n": {
 					"builder": "@angular-devkit/build-angular:extract-i18n",
 					"options": {
-						"browserTarget": "@station/home:build"
+						"buildTarget": "@station/home:build"
 					}
 				},
 				"test": {
 					"builder": "@angular-devkit/build-angular:karma",
 					"options": {
-						"polyfills": [
-							"zone.js",
-							"zone.js/testing"
-						],
+						"polyfills": ["zone.js", "zone.js/testing"],
 						"tsConfig": "projects/station/home/tsconfig.spec.json",
 						"inlineStyleLanguage": "scss",
 						"assets": [
 							"projects/station/home/src/favicon.ico",
 							"projects/station/home/src/assets"
 						],
+						"styles": ["projects/station/home/src/styles.scss"],
+						"scripts": []
+					}
+				}
+			}
+		},
+		"@station/search-page": {
+			"projectType": "application",
+			"schematics": {
+				"@schematics/angular:component": {
+					"style": "scss"
+				}
+			},
+			"root": "projects/station/search-page",
+			"sourceRoot": "projects/station/search-page/src",
+			"prefix": "app",
+			"architect": {
+				"build": {
+					"builder": "@angular-devkit/build-angular:browser",
+					"options": {
+						"outputPath": "dist/station/search-page",
+						"index": "projects/station/search-page/src/index.html",
+						"main": "projects/station/search-page/src/main.ts",
+						"polyfills": ["zone.js"],
+						"tsConfig": "projects/station/search-page/tsconfig.app.json",
+						"inlineStyleLanguage": "scss",
+						"assets": [
+							"projects/station/search-page/src/favicon.ico",
+							"projects/station/search-page/src/assets"
+						],
 						"styles": [
-							"projects/station/home/src/styles.scss"
+							"projects/station/search-page/src/styles.scss"
+						],
+						"scripts": []
+					},
+					"configurations": {
+						"production": {
+							"budgets": [
+								{
+									"type": "initial",
+									"maximumWarning": "500kb",
+									"maximumError": "1mb"
+								},
+								{
+									"type": "anyComponentStyle",
+									"maximumWarning": "2kb",
+									"maximumError": "4kb"
+								}
+							],
+							"outputHashing": "all"
+						},
+						"development": {
+							"buildOptimizer": false,
+							"optimization": false,
+							"vendorChunk": true,
+							"extractLicenses": false,
+							"sourceMap": true,
+							"namedChunks": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve": {
+					"builder": "@angular-devkit/build-angular:dev-server",
+					"options": {
+						"buildTarget": "@station/search-page:build"
+					},
+					"configurations": {
+						"production": {
+							"buildTarget": "@station/search-page:build:production"
+						},
+						"development": {
+							"buildTarget": "@station/search-page:build:development"
+						}
+					},
+					"defaultConfiguration": "development"
+				},
+				"extract-i18n": {
+					"builder": "@angular-devkit/build-angular:extract-i18n",
+					"options": {
+						"buildTarget": "@station/search-page:build"
+					}
+				},
+				"test": {
+					"builder": "@angular-devkit/build-angular:karma",
+					"options": {
+						"polyfills": ["zone.js", "zone.js/testing"],
+						"tsConfig": "projects/station/search-page/tsconfig.spec.json",
+						"inlineStyleLanguage": "scss",
+						"assets": [
+							"projects/station/search-page/src/favicon.ico",
+							"projects/station/search-page/src/assets"
+						],
+						"styles": [
+							"projects/station/search-page/src/styles.scss"
 						],
 						"scripts": []
 					}
 				}
 			}
-    },
-    "@station/search-page": {
-      "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
-      "root": "projects/station/search-page",
-      "sourceRoot": "projects/station/search-page/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular-devkit/build-angular:browser",
-          "options": {
-            "outputPath": "dist/station/search-page",
-            "index": "projects/station/search-page/src/index.html",
-            "main": "projects/station/search-page/src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
-            "tsConfig": "projects/station/search-page/tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "projects/station/search-page/src/favicon.ico",
-              "projects/station/search-page/src/assets"
-            ],
-            "styles": [
-              "projects/station/search-page/src/styles.scss"
-            ],
-            "scripts": []
-          },
-          "configurations": {
-            "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "buildOptimizer": false,
-              "optimization": false,
-              "vendorChunk": true,
-              "extractLicenses": false,
-              "sourceMap": true,
-              "namedChunks": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
-          "configurations": {
-            "production": {
-              "browserTarget": "@station/search-page:build:production"
-            },
-            "development": {
-              "browserTarget": "@station/search-page:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
-          "options": {
-            "browserTarget": "@station/search-page:build"
-          }
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
-            "tsConfig": "projects/station/search-page/tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "projects/station/search-page/src/favicon.ico",
-              "projects/station/search-page/src/assets"
-            ],
-            "styles": [
-              "projects/station/search-page/src/styles.scss"
-            ],
-            "scripts": []
-          }
-        }
-      }
-    },
-    "@station/index": {
-      "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
-      "root": "projects/station/index",
-      "sourceRoot": "projects/station/index/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular-devkit/build-angular:browser",
-          "options": {
-            "outputPath": "dist/station/index",
-            "index": "projects/station/index/src/index.html",
-            "main": "projects/station/index/src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
-            "tsConfig": "projects/station/index/tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "projects/station/index/src/favicon.ico",
-              "projects/station/index/src/assets"
-            ],
-            "styles": [
-              "projects/station/index/src/styles.scss"
-            ],
-            "scripts": []
-          },
-          "configurations": {
-            "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "buildOptimizer": false,
-              "optimization": false,
-              "vendorChunk": true,
-              "extractLicenses": false,
-              "sourceMap": true,
-              "namedChunks": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
-          "configurations": {
-            "production": {
-              "browserTarget": "@station/index:build:production"
-            },
-            "development": {
-              "browserTarget": "@station/index:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
-          "options": {
-            "browserTarget": "@station/index:build"
-          }
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
-            "tsConfig": "projects/station/index/tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "projects/station/index/src/favicon.ico",
-              "projects/station/index/src/assets"
-            ],
-            "styles": [
-              "projects/station/index/src/styles.scss"
-            ],
-            "scripts": []
-          }
-        }
-      }
-    }
+		},
+		"@station/index": {
+			"projectType": "application",
+			"schematics": {
+				"@schematics/angular:component": {
+					"style": "scss"
+				}
+			},
+			"root": "projects/station/index",
+			"sourceRoot": "projects/station/index/src",
+			"prefix": "app",
+			"architect": {
+				"build": {
+					"builder": "@angular-devkit/build-angular:browser",
+					"options": {
+						"outputPath": "dist/station/index",
+						"index": "projects/station/index/src/index.html",
+						"main": "projects/station/index/src/main.ts",
+						"polyfills": ["zone.js"],
+						"tsConfig": "projects/station/index/tsconfig.app.json",
+						"inlineStyleLanguage": "scss",
+						"assets": [
+							"projects/station/index/src/favicon.ico",
+							"projects/station/index/src/assets"
+						],
+						"styles": ["projects/station/index/src/styles.scss"],
+						"scripts": []
+					},
+					"configurations": {
+						"production": {
+							"budgets": [
+								{
+									"type": "initial",
+									"maximumWarning": "500kb",
+									"maximumError": "1mb"
+								},
+								{
+									"type": "anyComponentStyle",
+									"maximumWarning": "2kb",
+									"maximumError": "4kb"
+								}
+							],
+							"outputHashing": "all"
+						},
+						"development": {
+							"buildOptimizer": false,
+							"optimization": false,
+							"vendorChunk": true,
+							"extractLicenses": false,
+							"sourceMap": true,
+							"namedChunks": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve": {
+					"builder": "@angular-devkit/build-angular:dev-server",
+					"options": {
+						"buildTarget": "@station/index:build"
+					},
+					"configurations": {
+						"production": {
+							"buildTarget": "@station/index:build:production"
+						},
+						"development": {
+							"buildTarget": "@station/index:build:development"
+						}
+					},
+					"defaultConfiguration": "development"
+				},
+				"extract-i18n": {
+					"builder": "@angular-devkit/build-angular:extract-i18n",
+					"options": {
+						"buildTarget": "@station/index:build"
+					}
+				},
+				"test": {
+					"builder": "@angular-devkit/build-angular:karma",
+					"options": {
+						"polyfills": ["zone.js", "zone.js/testing"],
+						"tsConfig": "projects/station/index/tsconfig.spec.json",
+						"inlineStyleLanguage": "scss",
+						"assets": [
+							"projects/station/index/src/favicon.ico",
+							"projects/station/index/src/assets"
+						],
+						"styles": ["projects/station/index/src/styles.scss"],
+						"scripts": []
+					}
+				}
+			}
+		}
 	}
 }
